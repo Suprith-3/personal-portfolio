@@ -22,10 +22,13 @@ window.onscroll = () => {
         let id = sec.getAttribute('id');
 
         if(top >= offset && top < offset + height) {
-            navLinks.forEach(links => {
-                links.classList.remove('active');
-                document.querySelector('header nav a[href*=' + id + ']').classList.add('active');
-            });
+            const activeLink = document.querySelector('header nav a[href*=' + id + ']');
+            if (activeLink) {
+                navLinks.forEach(links => {
+                    links.classList.remove('active');
+                });
+                activeLink.classList.add('active');
+            }
         };
     });
 
@@ -36,10 +39,15 @@ window.onscroll = () => {
 
 // Typed.js Animation
 const typed = new Typed('.multiple-text', {
-    strings: ['Full Stack Developer', 'AI Developer', 'Software Engineer', 'Tech Enthusiast'],
-    typeSpeed: 100,
-    backSpeed: 100,
-    backDelay: 1000,
+    strings: [
+        'Python Full-Stack Developer',
+        'Generative AI Engineer',
+        'Software Developer',
+        'Python Developer'
+    ],
+    typeSpeed: 80,
+    backSpeed: 60,
+    backDelay: 1200,
     loop: true
 });
 
@@ -62,28 +70,29 @@ gsap.from('.home-img', {
 });
 
 // General Section Scroll Animations
-const animateOnScroll = (element, yOffset = 50) => {
+const animateOnScroll = (element, trigger = element, yOffset = 30) => {
     gsap.from(element, {
         scrollTrigger: {
-            trigger: element,
-            start: "top 80%",
-            toggleActions: "play none none reverse"
+            trigger: trigger,
+            start: "top 85%",
+            once: true
         },
         opacity: 0,
         y: yOffset,
-        duration: 0.8,
-        stagger: 0.2
+        duration: 0.65,
+        stagger: 0.1,
+        clearProps: "transform,opacity"
     });
 };
 
-animateOnScroll('.about-img', -50);
-animateOnScroll('.about-content');
-animateOnScroll('.timeline-item');
-animateOnScroll('.skill-category');
-animateOnScroll('.service-box');
-animateOnScroll('.portfolio-box');
-animateOnScroll('.achievements-container');
-animateOnScroll('.contact-wrapper');
+animateOnScroll('.about-img', '.about', -30);
+animateOnScroll('.about-content', '.about', 30);
+animateOnScroll('.skill-category', '.skills-container', 30);
+animateOnScroll('#experience .timeline-item', '#experience', 30);
+animateOnScroll('#education .timeline-item', '#education', 30);
+animateOnScroll('.portfolio-box', '.portfolio-container', 30);
+animateOnScroll('.cert-card', '.cert-grid', 30);
+animateOnScroll('.contact-wrapper', '.contact', 30);
 
 // Contact Form Submission
 const contactForm = document.getElementById('contact-form');

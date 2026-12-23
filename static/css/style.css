@@ -133,7 +133,7 @@ h1, h2, h3, h4, h5 {
 .navbar a {
     font-size: 1.5rem;
     color: var(--text-color);
-    margin-left: 4rem;
+    margin-left: 2.8rem;
     font-weight: 500;
     transition: .3s;
 }
@@ -218,18 +218,21 @@ span.multiple-text {
 .btn-group {
     margin-top: 3rem;
     display: flex;
-    gap: 2rem;
+    flex-wrap: wrap;
+    gap: 1.5rem;
 }
 
 .btn {
-    display: inline-block;
-    padding: 1rem 2.8rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 1rem 2.4rem;
     background: var(--main-color);
     border-radius: 4rem;
     box-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
     font-size: 1.6rem;
     color: var(--bg-color);
-    letter-spacing: .1rem;
+    letter-spacing: .05rem;
     font-weight: 600;
     transition: .5s ease;
     border: 2px solid var(--main-color);
@@ -403,18 +406,40 @@ span.multiple-text {
 
 /* Skills */
 .skills {
+    background: var(--bg-color);
+}
+
+.experience {
+    background: var(--second-bg-color);
+}
+
+.education {
     background: var(--second-bg-color);
 }
 
 .skills-container {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(3, 1fr);
     gap: 3rem;
+    align-items: stretch;
+}
+
+.skill-category {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.skill-category:hover,
+.skill-category:focus-within {
+    z-index: 10;
 }
 
 .skill-category h3 {
     font-size: 2.2rem;
-    margin-bottom: 2rem;
+    margin-bottom: 2.4rem;
     text-align: center;
     color: var(--accent-color);
 }
@@ -422,31 +447,92 @@ span.multiple-text {
 .skill-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.5rem;
+    gap: 1.6rem;
     justify-content: center;
+    align-items: center;
+    align-content: center;
+    flex: 1;
 }
 
 .skill-tags span {
+    --c: var(--main-color);
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     width: 6.5rem;
     height: 6.5rem;
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.1);
+    background: color-mix(in srgb, var(--c) 12%, rgba(255, 255, 255, 0.03));
+    border: 1px solid color-mix(in srgb, var(--c) 38%, rgba(255, 255, 255, 0.1));
     border-radius: 50%;
-    transition: 0.3s ease;
+    transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     cursor: pointer;
 }
+
 .skill-tags span i {
     font-size: 3rem;
+    color: var(--c);
+    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--c) 35%, transparent));
+    transition: transform 0.3s ease, filter 0.3s ease;
 }
 
-.skill-tags span:hover {
-    background: rgba(0, 240, 255, 0.1);
-    border-color: var(--main-color);
-    box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
-    transform: scale(1.15) translateY(-5px);
+.skill-tags span::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + 1.2rem);
+    left: 50%;
+    transform: translateX(-50%) translateY(6px);
+    background: rgba(10, 10, 14, 0.96);
+    color: var(--text-color);
+    border: 1px solid var(--c);
+    box-shadow: 0 0 14px color-mix(in srgb, var(--c) 45%, transparent);
+    padding: 0.55rem 1.1rem;
+    border-radius: 0.8rem;
+    font-size: 1.25rem;
+    font-weight: 500;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+    z-index: 20;
+}
+
+.skill-tags span::before {
+    content: '';
+    position: absolute;
+    bottom: calc(100% + 0.4rem);
+    left: 50%;
+    transform: translateX(-50%) translateY(6px);
+    border: 0.5rem solid transparent;
+    border-top-color: var(--c);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+    z-index: 20;
+}
+
+.skill-tags span:hover,
+.skill-tags span:focus-visible {
+    background: color-mix(in srgb, var(--c) 22%, rgba(255, 255, 255, 0.05));
+    border-color: var(--c);
+    box-shadow: 0 0 18px color-mix(in srgb, var(--c) 55%, transparent);
+    transform: scale(1.12) translateY(-4px);
+}
+
+.skill-tags span:hover i,
+.skill-tags span:focus-visible i {
+    filter: drop-shadow(0 0 10px color-mix(in srgb, var(--c) 65%, transparent));
+}
+
+.skill-tags span:hover::after,
+.skill-tags span:hover::before,
+.skill-tags span:focus-visible::after,
+.skill-tags span:focus-visible::before {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
 }
 
 /* Services */
@@ -480,7 +566,7 @@ span.multiple-text {
 
 /* Portfolio */
 .portfolio {
-    background: var(--second-bg-color);
+    background: var(--bg-color);
 }
 
 .portfolio-container {
@@ -674,6 +760,107 @@ span.multiple-text {
     color: var(--bg-color);
 }
 
+.hero-tagline {
+    font-size: 1.6rem;
+    line-height: 1.6;
+    margin-bottom: 1.2rem;
+    color: var(--desc-color);
+}
+
+.hero-location {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.5rem;
+    color: var(--main-color);
+    margin-bottom: 2.5rem;
+}
+
+.skill-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.skill-pills span {
+    font-size: 1.4rem;
+    padding: 0.8rem 1.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 30px;
+    color: var(--text-color);
+    transition: 0.3s ease;
+}
+
+.skill-pills span:hover {
+    background: rgba(0, 240, 255, 0.12);
+    border-color: var(--main-color);
+    box-shadow: 0 0 12px rgba(0, 240, 255, 0.35);
+    transform: translateY(-2px);
+}
+
+.project-points {
+    margin: 0 0 2rem 2rem;
+    font-size: 1.5rem;
+    color: var(--desc-color);
+    line-height: 1.6;
+    flex-grow: 1;
+}
+
+.project-points li {
+    margin-bottom: 0.9rem;
+}
+
+.portfolio-content .btn {
+    align-self: flex-start;
+}
+
+.certifications {
+    background: var(--bg-color);
+}
+
+.cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 3rem;
+    max-width: 100rem;
+    margin: 0 auto;
+}
+
+.cert-card h3 {
+    font-size: 2.2rem;
+    margin-bottom: 2rem;
+    color: var(--accent-color);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.cert-card h3 i {
+    color: var(--main-color);
+    font-size: 2.6rem;
+}
+
+.cert-list {
+    margin-left: 2rem;
+    font-size: 1.55rem;
+    color: var(--desc-color);
+    line-height: 1.8;
+}
+
+.cert-list li {
+    margin-bottom: 0.8rem;
+}
+
+.cert-card .skill-pills {
+    justify-content: flex-start;
+}
+
+.contact-item a {
+    word-break: break-word;
+}
+
 /* Responsive Design */
 @media (max-width: 1200px) {
     html { font-size: 55%; }
@@ -682,6 +869,7 @@ span.multiple-text {
 @media (max-width: 991px) {
     .header { padding: 2rem 3%; }
     section { padding: 10rem 3% 2rem; }
+    .skills-container { grid-template-columns: repeat(2, 1fr); }
     .services { padding-bottom: 7rem; }
     .portfolio { padding-bottom: 7rem; }
     .contact { min-height: auto; }
@@ -689,6 +877,7 @@ span.multiple-text {
 }
 
 @media (max-width: 768px) {
+    .skills-container { grid-template-columns: 1fr; }
     #menu-icon { display: block; cursor: pointer; }
     .navbar {
         position: absolute;
